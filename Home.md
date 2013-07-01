@@ -1,1 +1,1 @@
-Welcome to the homeshick wiki!
+* [Linking table](Linking table)
