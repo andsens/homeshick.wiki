@@ -1,6 +1,6 @@
 Numbers in parens is line number in fs.sh
 
-       $HOME\repo        |   file           | directory         | directory (symlink)
+       $HOME\repo        | not directory    | directory         | directory (symlink)
 -------------------------|------------------|-------------------|--------------------
 **file**                 | rm?(40)&link(48) | rm?(40)&mkdir(45) | rm?(40)&link(48)   
 **directory**            | rm?(40)&link(48) | ignore(20)        | ignore(20)         
