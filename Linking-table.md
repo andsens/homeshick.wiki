@@ -1,4 +1,4 @@
-Numbers in parens is line number in fs.sh
+"not directory" can be a regular file or a symlink to either a file or a directory
 
        $HOME\repo        | not directory | directory
 -------------------------|---------------|----------
