@@ -4,7 +4,7 @@ Numbers in parens is line number in fs.sh
 -------------------------|---------------|----------
 **file**                 | rm?&link      | rm?&mkdir
 **directory**            | rm?&link      | identical
-**directory (symlink)**  | rm?&link      | ignore
+**directory (symlink)**  | rm?&link      | identical
 **symlink to repofile**  | identical     | rm!&mkdir
 **nonexistent**          | link          | mkdir
 
