@@ -1,1 +1,1 @@
-* [Linking table](Linking-table)
+* [Linking table](wiki/Linking-table)
