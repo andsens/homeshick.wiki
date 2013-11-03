@@ -49,7 +49,7 @@ For example, if you want to update your `dotfiles` castle
 on a machine where you have a nice tmux configuration:
 
 ```sh
-homeshick add dotfiles .tmux.conf
+homeshick track dotfiles .tmux.conf
 homeshick cd dotfiles
 git commit -m "Added awesome tmux configuration"
 git push origin master
