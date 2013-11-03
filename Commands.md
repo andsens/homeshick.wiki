@@ -31,14 +31,14 @@ the files are automatically added to the git index.
 
 ### generate ###
 `generate` creates a new castle.
-All you need to do now is call [[`track`|#track]] to fill it with your dotfiles.
+All you need to do now is call `[[track|#track]]` to fill it with your dotfiles.
 
 ### refresh ###
 Run this command to check if any of your repositories have not been updated the last week.
 This goes very well with your rc scripts (check out the [[tutorial|Tutorial]] for more about this).
 
 ### cd ###
-After you have used the [[`track`|#track]] command, you will want to commit the changes and push them.
+After you have used the `[[track|#track]]` command, you will want to commit the changes and push them.
 Instead of `cd`'ing your way into the repository simply type `homeshick cd dotfiles`;
 homeshick will place you right inside the `home/` directory of your `dotfiles` castle.
 From there you can run whatever git commands you like on your castle.

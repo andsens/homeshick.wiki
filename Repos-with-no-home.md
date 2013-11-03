@@ -24,15 +24,15 @@ homeshick can solve this problem in two ways:
         homeshick link dotfiles
 
 We use a relative path for the symlink in case we log in with different username on other machines.  
-When running the [[`link`|Commands#link]] command, homeshick will create a symlink at `~/.vim/bundle/vundle`
+When running the `[[link|Commands#link]]` command, homeshick will create a symlink at `~/.vim/bundle/vundle`
 pointing at the symlink we just created. This means there will be a symlinked directory at
 `~/.vim/bundle/vundle`, which contains the files of the cloned vundle repository  
 *Note: You can see how homeshick decides what to do when encountering different symlink situations
-by looking at the [[linking table|Commandshttps://github.com/andsens/homeshick/wiki/Linking-table]].*
+by looking at the [[linking table|Symlinking#linking-table]].*
 
 The advantage of the second option is that you have more finegrained control over your repositories
 and can manage each of them individually
-(e.g. you want to [[`refresh`|Commands#refresh]] your own dotfiles every week,
+(e.g. you want to `[[refresh|Commands#refresh]]` your own dotfiles every week,
 but you don't want to wait for all the submodules in your repository to refresh as well).
 
 The downside of not using submodules is that you will need to add the additional repositories

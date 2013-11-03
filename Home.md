@@ -1,7 +1,7 @@
 # Table of contents #
 
-* [How does it work?](#how-does-it-work)
-* [Usage](#usage)
+* [[How does it work?|#how-does-it-work]]
+* [[Usage|#usage]]
 * [[Installation|Installation]]
 	* [[Completion|Installation#completion]]
 * [[Commands|Commands]]
@@ -21,7 +21,7 @@
   * [[Updating your castle|Tutorial#updating-your-castle]]
 * [[Symlinking|Symlinking]]
 	* [[Linking table|Symlinking#linking-table]]
-	* [[Deep symlinking vs. flat symlinking|deep-symlinking-vs-flat-symlinking]]
+	* [[Deep symlinking vs. flat symlinking|Symlinking#deep-symlinking-vs-flat-symlinking]]
 * [[Repos with no home|Repos-with-no-home]]
 * [[Automatic deployment|Automatic-deployment]]
 * [[homeshick and homesick|homeshick-and-homesick]]
