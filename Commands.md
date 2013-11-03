@@ -1,3 +1,9 @@
+homeshick is used via subcommands, so simply typing `homeshick` will yield a helpful message
+that tersely explains all of the things you can do with it.
+
+Most subcommands accept castlenames as arguments.
+You can also run a subcommand on all castles by not specifying any arguments.
+
 ### link ###
 This command symlinks all files that reside in the `home` folders of your castles into your home folder.
 You will be prompted if there are any files or folders that would be overwritten.
