@@ -1,3 +1,11 @@
+## Contents ##
+
+* [[Linking table|Symlinking#linking-table]]
+* [[Combining directories|Symlinking#combining-directories]]
+* [[Repos with no home directory|Symlinking#repos-with-no-home-directory]]
+* [[Flat symlinking|Symlinking#flat-symlinking]]
+* [[Files outside your home directory|Symlinking#files-outside-your-home-directory]]
+
 ## Linking table ##
 
 homeshick does not blindly symlink everything,
@@ -16,7 +24,8 @@ The table below shows how homeshick decides what to do in different situations.
 
 ### Explanation ###
 homeshick traverses through all *resources* (files, folders and symlinks)
-of the `home/` folder of a castle in a depth-first manner. Symlinks are not followed.  
+of the `home/` folder of a castle in a depth-first manner.
+Symlinks in the castle are not followed (if `$HOME` contains a directory symlink it will be followed).  
 The table is consulted for each *resource* that is encountered.
 `.git` files and directories are ignored and not traversed.
 
@@ -54,48 +63,6 @@ Say you have two vim plugins in different castles:
 When homeshick symlinks castle 1, it will create the directory structure `home/.vim/bundle/vim-colors-solarized` (and symlink whatever files are in that folder).
 Upon encountering castle 2, homeshick sees the folders `home/.vim/bundle/` and considers them `identical`.
 It then creates the directory `vim-git` inside `home/.vim/bundle/` and goes on with symlinking the `vim-git` plugin files.
-
-## Deep symlinking vs. flat symlinking ##
-
-Since homeshick traverses into the directories of your `home/` folder,
-it may encounter quite a lot of files that need symlinking.
-In many scenarios this is desirable (e.g. when [[combining directories|Symlinking#combining-directories]]).
-Some directories however may have a huge configuration setup with a lot of files.
-Traversing and symlinking these files can take a little while and you may have no interest in
-having fine-grained control over these directories.
-
-You can use homeshicks linking strategy to your advantage in such cases and have homeshick create
-a simple directory symlink in your `$HOME` folder.
-
-The **not directory** column in the [[linking table|Symlinking#linking-table]]
-also covers directory symlinks. When encountering a directory symlink,
-homeshick will create a symlink in `$HOME`, which points to the symlink in your Castle.
-Therefore, all we need to do is to convert the directory in question into a symlink.
-
-
-As an example, consider this directory structure:
-
-    dotfiles/
-      home/
-        .emacs.d/
-          snippets/
-          themes/
-
-If we move `.emacs.d` outside the `home/` directory, we can still keep it in the repository
-and create a symlink in its place like so:
-
-    dotfiles/
-      emacs/
-        snippets/
-        themes/
-      home/
-        .emacs.d -> ../emacs
-
-When running `homeshick link dotfiles`, homeshick will now not traverse into the `.emacs.d` folder
-in your castle. Instead it will create a symlink named `.emacs.d` in your `$HOME`,
-which links to `$HOME/.homesick/repos/dotfiles/home/.emacs.d`.
-
-## Files outside your home directory ##
 
 ## Repos with no home directory ##
 What do you do if you encounter a really cool repository that goes well with
@@ -139,3 +106,114 @@ The downside of not using submodules is that you will need to add the additional
 with `homeshick clone` on every machine.
 However, you can use the [[automatic deployment|Automatic-deployment]] script to avoid having
 to do this manually.
+
+
+## Flat symlinking ##
+
+Since homeshick traverses into the directories of your `home/` folder,
+it may encounter quite a lot of files that need symlinking.
+In many scenarios this is desirable (e.g. when [[combining directories|Symlinking#combining-directories]]).
+Some directories however may have a huge configuration setup with a lot of files.
+Traversing and symlinking these files can take a little while and you may have no interest in
+having fine-grained control over these directories.
+
+You can use homeshicks linking strategy to your advantage in such cases and have homeshick create
+a simple directory symlink in your `$HOME` folder.
+
+The **not directory** column in the [[linking table|Symlinking#linking-table]]
+also covers directory symlinks. When encountering a directory symlink,
+homeshick will create a symlink in `$HOME`, which points to the symlink in your Castle.
+Therefore, all we need to do is to convert the directory in question into a symlink.
+
+
+As an example, consider this directory structure:
+
+    dotfiles/
+      home/
+        .emacs.d/
+          snippets/
+          themes/
+
+If we move `.emacs.d` outside the `home/` directory, we can still keep it in the repository
+and create a symlink in its place like so:
+
+    dotfiles/
+      emacs/
+        snippets/
+        themes/
+      home/
+        .emacs.d -> ../emacs
+
+When running `homeshick link dotfiles`, homeshick will now not traverse into the `.emacs.d` folder
+in your castle. Instead it will create a symlink named `.emacs.d` in your `$HOME`,
+which links to `$HOME/.homesick/repos/dotfiles/home/.emacs.d`.
+
+## Files outside your home directory ##
+
+Although homeshick is specifically made for files in your `$HOME` directory,
+you can get homeshick to venture outside those borders.
+Since homeshick follows directory symlinks in `$HOME`, you can create one
+that points to a different location on your machine.
+
+Consider a scenario where you might have a webapp you want to add to `/var/www/tools`.
+This is the structure of that app:
+
+    public/
+      assets/
+        js/
+          jquery.js
+        css/
+          bootstrap.css
+      index.htm
+    app/
+      controllers/
+        router.py
+
+You will need to place a symlink somewhere inside your `$HOME` that points at the intended
+location for your webapp. We don't want to clutter `$HOME`, so we place the symlink in the
+`.homesick` directory.
+
+    $HOME/
+      .homesick/
+        repos/
+          ...
+        links/
+          tools -> /var/www/tools
+
+The structure of the castle now needs to mimick the location of that symlink:
+
+    webapp/
+      home/
+        .homesick/
+          links/
+            tools/
+              public/
+                assets/
+                  ...
+                index.htm
+              app/
+                ...
+
+When running `homeshick link webapp`, homeshick will now traverse
+into the directory structure of your castle, discover that the *resource* `.homesick/links/tools`
+already exists, choose the `identical` action (see the [[linking table|Symlinking#linking-table]]),
+follow the symlink you created, and go on with creating the `public/` and `app/` folders
+in `/var/www/tools`.
+
+This method can of course be combined with the [[flat symlinking|Symlinking#flat-symlinking]] method.
+In such a case it would be better to point the symlink in the `.homesick/links` directory at `/var/www` (to avoid having to create symlinks for both `public/` and `app/`)
+and use the following castle directory structure
+
+    webapp/
+      tools/
+        public/
+          assets/
+            ...
+          index.htm
+        app/
+          ...
+      home/
+        .homesick/
+          links/
+            var-www/
+              tools -> ../../../../tools
