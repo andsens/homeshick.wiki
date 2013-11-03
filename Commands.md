@@ -9,6 +9,8 @@ This command symlinks all files that reside in the `home` folders of your castle
 You will be prompted if there are any files or folders that would be overwritten.
 
 If the castle does not contain a home folder it will simply be ignored.
+To further understand how the linking process works you can consult the
+[[linking table|Symlinking#linking-table]].
 
 ### clone ###
 The `clone` command clones a new git repository to `.homesick/repos`.
