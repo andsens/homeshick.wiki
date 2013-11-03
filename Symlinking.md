@@ -1,3 +1,5 @@
+### Linking table ###
+
 "not directory" can be a regular file or a symlink to either a file or a directory
 
        $HOME\repo        | not directory | directory
@@ -9,3 +11,5 @@
 **directory (symlink)**  | rm?&link      | identical
 
 .git files/directories are ignored.
+
+### Deep symlinking vs. flat symlinking ###
