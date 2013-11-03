@@ -1,3 +1,10 @@
+## Contents ##
+
+* [[Bootstrapping|Tutorials#bootstrapping]]
+* [[Adding other machines|Tutorials#adding-other-machines]]
+* [[Refreshing|Tutorials#refreshing]]
+* [[Updating your castle|Tutorials#updating-your-castle]]
+
 ## Bootstrapping ##
 
 In the [[installation section|Installation]], you added a `homeshick` alias to your `.bashrc` file (substitute `.cshrc` for `.bashrc` if you are a csh or tcsh user).
