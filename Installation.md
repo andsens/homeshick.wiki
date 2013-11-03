@@ -1,4 +1,4 @@
-homeshick is installed as a castle, this way it can keep itself updated.
+homeshick is installed as a managed repository (AKA *castle*), this way it can keep itself updated.
 In order to create the castle, simply clone it to the appropriate location.
 ```sh
 git clone git://github.com/andsens/homeshick.git $HOME/.homesick/repos/homeshick

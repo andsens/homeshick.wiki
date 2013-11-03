@@ -26,5 +26,5 @@ The symlinked files must however reside in a folder named `home`.
 This way you can prevent homeshick from cluttering your home folder with
 files that are only *included* from elsewhere.
 
-Each repo is referred to as a *castle*.
+A repository managed by homeshick is referred to as a *castle*.
 
