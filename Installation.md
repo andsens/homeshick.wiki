@@ -21,7 +21,7 @@ To get the function working right away, you will have to rerun your `.bashrc` wi
 homeshick cannot change the working directory of your current shell
 if it is invoked as a subprocess.*
 
-You may also want to set up [[automatic refreshing|Tutorials#Refreshing]] of your repositories,
+You may also want to set up [[automatic refreshing|Tutorials#refreshing]] of your repositories,
 to always staty up to date with any changes. To speed up the setup process on new machines,
 have a look at the [[automatic deployment|Automatic-deployment]] script.
 
