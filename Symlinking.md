@@ -108,7 +108,7 @@ However, you can use the [[automatic deployment|Automatic-deployment]] script to
 to do this manually.
 
 
-## Flat symlinking ##
+## Shallow symlinking ##
 
 Since homeshick traverses into the directories of your `home/` folder,
 it may encounter quite a lot of files that need symlinking.
@@ -130,7 +130,7 @@ As an example, consider this directory structure:
 
     dotfiles/
       home/
-        .emacs.d/
+        .emacs/
           snippets/
           themes/
 
@@ -142,7 +142,7 @@ and create a symlink in its place like so:
         snippets/
         themes/
       home/
-        .emacs.d -> ../emacs
+        .emacs -> ../emacs
 
 When running `homeshick link dotfiles`, homeshick will now not traverse into the `.emacs.d` folder
 in your castle. Instead it will create a symlink named `.emacs.d` in your `$HOME`,
