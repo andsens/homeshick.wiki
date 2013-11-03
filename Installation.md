@@ -15,7 +15,7 @@ Update your `.cshrc` like this:
 ```sh
 printf '\nalias homeshick source "$HOME/.homesick/repos/homeshick/bin/homeshick.csh"' >> $HOME/.cshrc
 ```
-To get the function working right away, you will have to rerun your `.bashrc` with `source $HOME/.bashrc`, or your `.cshrc` with `source $HOME/.cshrc`.
+To get the function/alias working right away, you will have to rerun your `.bashrc` with `source $HOME/.bashrc`, or your `.cshrc` with `source $HOME/.cshrc`.
 
 *Note: The reason we want to define a function/use `source` instead of aliasing
 `bin/homeshick` to `homeshick` is because of the `[[cd|Commands#cd]]` command.
