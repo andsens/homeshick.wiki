@@ -3,7 +3,7 @@
 * [[How does it work?|Home#how-does-it-work]]
 * [[Usage|Home#usage]]
 * [[Installation|Installation]]
-	* [[Completion|Installation#completion]]
+	* [[Completion|Installation#completion]] ([[bash|Installation#bash-completion]] [[zsh|Installation#zsh-completion]])
 * [[Commands|Commands]] ([[link|Commands#link]] [[clone|Commands#clone]] [[pull|Commands#pull]] [[check|Commands#check]] [[list|Commands#list]] [[track|Commands#track]] [[generate|Commands#generate]] [[refresh|Commands#refresh]] [[cd|Commands#cd]])
 * [[Tutorials|Tutorials]]
   * [[Bootstrapping|Tutorials#bootstrapping]]
