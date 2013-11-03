@@ -1,22 +1,23 @@
-# Table of contents #
+## Table of contents ##
 
 * [[How does it work?|Home#how-does-it-work]]
 * [[Installation|Installation]]
 	* [[Completion|Installation#completion]] ([[bash|Installation#bash-completion]] [[zsh|Installation#zsh-completion]])
 * [[Commands|Commands]] ([[link|Commands#link]] [[clone|Commands#clone]] [[pull|Commands#pull]] [[check|Commands#check]] [[list|Commands#list]] [[track|Commands#track]] [[generate|Commands#generate]] [[refresh|Commands#refresh]] [[cd|Commands#cd]])
 * [[Tutorials|Tutorials]]
-  * [[Bootstrapping|Tutorials#bootstrapping]]
-  * [[Adding other machines|Tutorials#adding-other-machines]]
-  * [[Refreshing|Tutorials#refreshing]]
-  * [[Updating your castle|Tutorials#updating-your-castle]]
+	* [[Bootstrapping|Tutorials#bootstrapping]]
+	* [[Adding other machines|Tutorials#adding-other-machines]]
+	* [[Refreshing|Tutorials#refreshing]]
+	* [[Updating your castle|Tutorials#updating-your-castle]]
 * [[Automatic deployment|Automatic-deployment]]
-* [[Repos with no home|Repos-with-no-home]]
 * [[Symlinking|Symlinking]]
-  * [[Linking table|Symlinking#linking-table]]
-  * [[Deep symlinking vs. flat symlinking|Symlinking#deep-symlinking-vs-flat-symlinking]]
+	* [[Linking table|Symlinking#linking-table]]
+	* [[Deep symlinking vs. flat symlinking|Symlinking#deep-symlinking-vs-flat-symlinking]]
+	* [[Files outside your home directory|Symlinking#files-outside-your-home-directory]]
+	* [[Repos with no home directory|Symlinking#repos-with-no-home-directory]]
 * [[homeshick and homesick|homeshick-and-homesick]]
 
-# How does it work? #
+## How does it work? ##
 Symlinking.
 On the simplest level, all homeshick really does is look for files and folders
 in your cloned repositories and symlink them to your home directory (the [[linking table|Symlinking#linking-table]] explains the symlinking process in more detail).

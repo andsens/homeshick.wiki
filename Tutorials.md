@@ -1,4 +1,4 @@
-### Bootstrapping ###
+## Bootstrapping ##
 
 In the [[installation section|Installation], you added a `homeshick` alias to your `.bashrc` file (substitute `.cshrc` for `.bashrc` if you are a csh or tcsh user).
 
@@ -18,14 +18,14 @@ cd -
 *Note: The `.homesick/` folder is not a typo, it is named as such because of compatibility with
 [[homesick|homeshick-and-homesick]], the ruby tool that inspired homeshick*
 
-### Adding other machines ###
+## Adding other machines ##
 To get your custom `.bashrc` file onto other machines you [[install homeshick|Installation]] and
 `[[clone|Commands#clone]]` your castle with: `$HOME/.homesick/repos/homeshick/bin/homeshick clone username/dotfiles`
 homeshick will ask you immediately whether you want to symlink the newly cloned castle.
 If you agree to that and also agree to it overwriting the existing `.bashrc` you can run
 `source $HOME/.bashrc` to get your `homeshick` alias running.
 
-### Refreshing ###
+## Refreshing ##
 You can run `[[check|Commands#check]]` to see whether your castles are up to date or need pushing/pulling.
 This is a task that is easy to forget, which is why homeshick has the `[[refresh|Commands#refresh]]` subcommand.
 It examines your castles to see when they were pulled the last time and prompts you to pull
@@ -36,7 +36,7 @@ You can put this into your `.bashrc` file to run the check everytime you start u
 
 If you prefer to update your dotfiles every other day, simply run `homeshick refresh 2` instead.
 
-### Updating your castle ###
+## Updating your castle ##
 To make changes to one of your castles you simply use git.
 For example, if you want to update your `dotfiles` castle
 on a machine where you have a nice tmux configuration:
