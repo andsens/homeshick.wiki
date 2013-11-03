@@ -1,6 +1,6 @@
 ## Bootstrapping ##
 
-In the [[installation section|Installation], you added a `homeshick` alias to your `.bashrc` file (substitute `.cshrc` for `.bashrc` if you are a csh or tcsh user).
+In the [[installation section|Installation]], you added a `homeshick` alias to your `.bashrc` file (substitute `.cshrc` for `.bashrc` if you are a csh or tcsh user).
 
 Let's create your first castle to hold this file. You use the `[[generate|Commands#generate]]` command to do that:
 `homeshick generate dotfiles`. This creates an empty castle, which you can now populate.
