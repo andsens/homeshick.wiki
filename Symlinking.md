@@ -75,21 +75,21 @@ Therefore, all we need to do is to convert the directory in question into a syml
 
 As an example, consider this directory structure:
 
-        dotfiles/
-          home/
-            .emacs.d/
-              snippets/
-              themes/
+    dotfiles/
+      home/
+        .emacs.d/
+          snippets/
+          themes/
 
 If we move `.emacs.d` outside the `home/` directory, we can still keep it in the repository
 and create a symlink in its place like so:
 
-        dotfiles/
-          emacs/
-            snippets/
-            themes/
-          home/
-            .emacs.d -> ../emacs
+    dotfiles/
+      emacs/
+        snippets/
+        themes/
+      home/
+        .emacs.d -> ../emacs
 
 When running `homeshick link dotfiles`, homeshick will now not traverse into the `.emacs.d` folder
 in your castle. Instead it will create a symlink named `.emacs.d` in your `$HOME`,
