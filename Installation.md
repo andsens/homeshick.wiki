@@ -18,7 +18,7 @@ To get the alias working right away, you will have to rerun your `.bashrc` with 
 is because of the `[[cd|Commands#cd]]` command. homeshick cannot change the working directory of your current shell
 if it is invoked as a subprocess.*
 
-You can skip the [[commands|Commands]] part and go to the [[tutorial|Tutorial]]
+You can skip the [[commands|Commands]] part and go to the [[tutorials|Tutorials]]
 if you prefer getting to know homeshick by using it.
 
 ## Completion ##

@@ -35,7 +35,7 @@ All you need to do now is call `[[track|Commands#track]]` to fill it with your d
 
 ### refresh ###
 Run this command to check if any of your repositories have not been updated the last week.
-This goes very well with your rc scripts (check out the [[tutorial|Tutorial]] for more about this).
+This goes very well with your rc scripts (check out the [[tutorial|Tutorials#refreshing]] for more about this).
 
 ### cd ###
 After you have used the `[[track|Commands#track]]` command, you will want to commit the changes and push them.
