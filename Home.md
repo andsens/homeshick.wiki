@@ -1,7 +1,7 @@
 # Table of contents #
 
-* [[How does it work?|#how-does-it-work]]
-* [[Usage|#usage]]
+* [[How does it work?|Home#how-does-it-work]]
+* [[Usage|Home#usage]]
 * [[Installation|Installation]]
 	* [[Completion|Installation#completion]]
 * [[Commands|Commands]]
