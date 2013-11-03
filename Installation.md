@@ -26,6 +26,22 @@ if you prefer getting to know homeshick by using it.
 
 ## Completion ##
 
+homeshick comes with its own tab completion scripts. There are scripts for bash and zsh.
+They allow you to tab complete all available commands and supply you with possible castle names.
+[[tab-completion.gif]]
+
 ### Bash completion ###
+To get tab completion working in bash, simply source
+`completions/homeshick-completion.bash` somewhere in your `.bashrc`.
+```sh
+printf '\nsource "$HOME/.homesick/repos/homeshick/completions/homeshick-completion.bash"' >> $HOME/.bashrc
+```
 
 ### ZSH completion ###
+ZSH autoloads its completion scripts.
+In order for ZSH to know that there exists a homeshick completion script
+you have to add the `homeshick/completions` directory to the ZSH tab completion
+lookup path.
+```sh
+printf '\nfpath=($HOME/.homesick/repos/homeshick/completions $fpath)' >> $HOME/.zshrc
+```
