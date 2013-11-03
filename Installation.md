@@ -10,16 +10,16 @@ printf '\nsource "$HOME/.homesick/repos/homeshick/homeshick.sh"' >> $HOME/.bashr
 ```
 This adds a line to your `.bashrc` which includes a script that defines the `homeshick()` function.
 
-If you use csh or tcsh, you can update your `.cshrc` like this:
+If you use csh or tcsh, you must use a different approach (C shell does not support shell functions).
+Update your `.cshrc` like this:
 ```sh
-printf '\nsource "$HOME/.homesick/repos/homeshick/bin/homeshick.csh"' >> $HOME/.cshrc
+printf '\nalias homeshick source "$HOME/.homesick/repos/homeshick/bin/homeshick.csh"' >> $HOME/.cshrc
 ```
 To get the function working right away, you will have to rerun your `.bashrc` with `source $HOME/.bashrc`, or your `.cshrc` with `source $HOME/.cshrc`.
 
-*Note: The reason we want to define a function and not a simply alias
+*Note: The reason we want to define a function/use `source` instead of aliasing
 `bin/homeshick` to `homeshick` is because of the `[[cd|Commands#cd]]` command.
-homeshick cannot change the working directory of your current shell
-if it is invoked as a subprocess.*
+homeshick cannot change the working directory of your current shell if it is invoked as a subprocess.*
 
 You may also want to set up [[automatic refreshing|Tutorials#refreshing]] of your repositories,
 to always staty up to date with any changes. To speed up the setup process on new machines,
