@@ -6,13 +6,13 @@ of flexibility without resorting to configuration files.
 
 The table below shows how homeshick decides what to do in different situations.
 
-       $HOME\Castle       | directory | not directory
---------------------------|-----------|--------------
-**nonexistent**           | mkdir     | link
-**symlink to castle**     | rm!&mkdir | identical
-**file/symlinked file**   | rm?&mkdir | rm?&link
-**directory**             | identical | rm?&link
-**directory (symlink)**   | identical | rm?&link
+      `$HOME`/castle      |    directory   | not directory
+--------------------------|----------------|--------------
+**nonexistent**           | `mkdir`        | `link`
+**symlink to castle**     | `rm! && mkdir` | `identical`
+**file/symlinked file**   | `rm? && mkdir` | `rm? && link`
+**directory**             | `identical`    | `rm? && link`
+**directory (symlink)**   | `identical`    | `rm? && link`
 
 ### Explanation ###
 homeshick traverses through all *resources* (files, folders and symlinks)
@@ -21,26 +21,79 @@ The table is consulted for each *resource* that is encountered.
 `.git` files and directories are ignored and not traversed.
 
 The columns **directory** and **not directory** represent the resource in the castle.
-The rows represent what resource is found at the corresponding location in the actual $HOME directory.
+The rows represent what resource is found at the corresponding location in the actual `$HOME` directory.
 
 In the castle, **directory** is a simple directory (and not a symlink to a directory),
 while **not directory** is everything that is not the former (so: files, symlinked files, and symlinked directories).
 
-The *resources* that can be encounter in the $HOME directory are categorized as follows:
-* **nonexistent** means that the corresponding *resource* in the $HOME folder does not exist.
+The *resources* that can be encounter in the `$HOME` directory are categorized as follows:
+* **nonexistent** means that the corresponding *resource* in the `$HOME` folder does not exist.
 * **symlink to castle** represents a symlink to the current *resource*
-* **file/symlinked file** is a symlink to anything _but_ the current *resource*
+* **file/symlinked file** is a symlink to anything *but* the current *resource*
 * **directory** is a regular directory
 * **directory (symlink)** is a symlinked directory (but not to the castle)
 
-The actions that can be taken always refer to the $HOME directory:
-* identical: Do not perform any action, resources are identical
-* mkdir: Create the directory
-* link: Create a symlink to the resource in the castle
-* rm!: Delete without prompting (this is only done for legacy directory symlinks)
-* rm?: Prompt whether the user wants to overwrite the resource (`--skip` answers "no" to this, while `--force` does the opposite. `--batch` selects the default, which is "no")
+The actions that can be taken always refer to the `$HOME` directory. A `&&` means that the second action is only executed if the first one was executed as well.
+* `identical`: Do not do anything, resources are identical
+* `mkdir`: Create the directory
+* `link`: Create a symlink to the resource in the castle
+* `rm!`: Delete without prompting (this is only done for legacy directory symlinks)
+* `rm?`: Prompt whether the user wants to overwrite the resource  
+         (`--skip` answers "no" to this, while `--force` does the opposite. `--batch` selects the default, which is "no")
+
+## Combining directories ##
+
+As you can see in the [[linking table|Symlinking#linking-table]],
+every folder that is encountered in the castle is replicated in `$HOME`.
+This allows you to combine multiple castles into one directory structure.
+
+Say you have two vim plugins in different castles:
+* Castle 1: `home/.vim/bundle/vim-colors-solarized`
+* Castle 2: `home/.vim/bundle/vim-git`
+
+When homeshick symlinks castle 1, it will create the directory structure `home/.vim/bundle/vim-colors-solarized` (and symlink whatever files are in that folder).
+Upon encountering castle 2, homeshick sees the folders `home/.vim/bundle/` and considers them `identical`.
+It then creates the directory `vim-git` inside `home/.vim/bundle/` and goes on with symlinking the `vim-git` plugin files.
 
 ## Deep symlinking vs. flat symlinking ##
+
+Since homeshick traverses into the directories of your `home/` folder,
+it may encounter quite a lot of files that need symlinking.
+In many scenarios this is desirable (e.g. when [[combining directories|Symlinking#combining-directories]]).
+Some directories however may have a huge configuration setup with a lot of files.
+Traversing and symlinking these files can take a little while and you may have no interest in
+having fine-grained control over these directories.
+
+You can use homeshicks linking strategy to your advantage in such cases and have homeshick create
+a simple directory symlink in your `$HOME` folder.
+
+The **not directory** column in the [[linking table|Symlinking#linking-table]]
+also covers directory symlinks. When encountering a directory symlink,
+homeshick will create a symlink in `$HOME`, which points to the symlink in your Castle.
+Therefore, all we need to do is to convert the directory in question into a symlink.
+
+
+As an example, consider this directory structure:
+
+        dotfiles/
+          home/
+            .emacs.d/
+              snippets/
+              themes/
+
+If we move `.emacs.d` outside the `home/` directory, we can still keep it in the repository
+and create a symlink in its place like so:
+
+        dotfiles/
+          emacs/
+            snippets/
+            themes/
+          home/
+            .emacs.d -> ../emacs
+
+When running `homeshick link dotfiles`, homeshick will now not traverse into the `.emacs.d` folder
+in your castle. Instead it will create a symlink named `.emacs.d` in your `$HOME`,
+which links to `$HOME/.homesick/repos/dotfiles/home/.emacs.d`.
 
 ## Files outside your home directory ##
 

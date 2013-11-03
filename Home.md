@@ -12,6 +12,7 @@
 * [[Automatic deployment|Automatic-deployment]]
 * [[Symlinking|Symlinking]]
 	* [[Linking table|Symlinking#linking-table]]
+	* [[Combining directories|Symlinking#combining-directories]]
 	* [[Deep symlinking vs. flat symlinking|Symlinking#deep-symlinking-vs-flat-symlinking]]
 	* [[Files outside your home directory|Symlinking#files-outside-your-home-directory]]
 	* [[Repos with no home directory|Symlinking#repos-with-no-home-directory]]
