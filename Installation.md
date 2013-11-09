@@ -22,7 +22,7 @@ To get the function/alias working right away, you will have to rerun your `.bash
 homeshick cannot change the working directory of your current shell if it is invoked as a subprocess.*
 
 You may also want to set up [[automatic refreshing|Tutorials#refreshing]] of your repositories,
-to always staty up to date with any changes. To speed up the setup process on new machines,
+to always stay up to date with any changes. To speed up the setup process on new machines,
 have a look at the [[automatic deployment|Automatic-deployment]] script.
 
 To find out how homeshick works in detail you can examine how the [[commands|Commands]] work
