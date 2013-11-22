@@ -79,7 +79,6 @@ homeshick can solve this problem in two ways:
 1. Add vundle as a submodule to your dotfiles. This is definitely the quick and easy way.
 
         homeshick cd dotfiles
-        cd ..
         git submodule add https://github.com/gmarik/vundle.git home/.vim/bundle/vundle
 2. Clone vundle with homeshick and symlink to the repo from the appropriate folder in your dotfiles:
 
