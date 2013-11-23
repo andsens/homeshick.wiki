@@ -133,7 +133,7 @@ As an example, consider this directory structure:
           snippets/
           themes/
 
-If we move `.emacs.d` outside the `home/` directory, we can still keep it in the repository
+If we move `.emacs` outside the `home/` directory, we can still keep it in the repository
 and create a symlink in its place like so:
 
     dotfiles/
@@ -143,9 +143,9 @@ and create a symlink in its place like so:
       home/
         .emacs -> ../emacs
 
-When running `homeshick link dotfiles`, homeshick will now not traverse into the `.emacs.d` folder
-in your castle. Instead it will create a symlink named `.emacs.d` in your `$HOME`,
-which links to `$HOME/.homesick/repos/dotfiles/home/.emacs.d`.
+When running `homeshick link dotfiles`, homeshick will now not traverse into the `.emacs` folder
+in your castle. Instead it will create a symlink named `.emacs` in your `$HOME`,
+which links to `$HOME/.homesick/repos/dotfiles/home/.emacs`.
 
 ## Files outside your home directory ##
 
