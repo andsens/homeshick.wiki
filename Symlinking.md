@@ -199,7 +199,7 @@ already exists, choose the `identical` action (see the [[linking table|Symlinkin
 follow the symlink you created, and go on with creating the `public/` and `app/` folders
 in `/var/www/tools`.
 
-This method can of course be combined with the [[flat symlinking|Symlinking#flat-symlinking]] method.
+This method can of course be combined with the [[shallow symlinking|Symlinking#shallow-symlinking]] method.
 In such a case it would be better to point the symlink in the `.homesick/links` directory at `/var/www` (to avoid having to create symlinks for both `public/` and `app/`)
 and use the following castle directory structure
 
