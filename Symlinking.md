@@ -3,7 +3,7 @@
 * [[Linking table|Symlinking#linking-table]]
 * [[Combining directories|Symlinking#combining-directories]]
 * [[Repos with no home directory|Symlinking#repos-with-no-home-directory]]
-* [[Flat symlinking|Symlinking#flat-symlinking]]
+* [[Shallow symlinking|Symlinking#shallow-symlinking]]
 * [[Files outside your home directory|Symlinking#files-outside-your-home-directory]]
 
 ## Linking table ##
