@@ -157,16 +157,17 @@ that points to a different location on your machine.
 Consider a scenario where you might have a webapp you want to add to `/var/www/tools`.
 This is the structure of that app:
 
-    public/
-    ├─assets/
-    │ ├─js/
-    │ │ └─jquery.js
-    │ └─css/
-    │   └─bootstrap.css
-    └─index.htm
-    app/
-    └─controllers/
-      └─router.py
+    tools/
+    ├─public/
+    │ ├─assets/
+    │ │ ├─js/
+    │ │ │ └─jquery.js
+    │ │ └─css/
+    │ │   └─bootstrap.css
+    │ └─index.htm
+    └─app/
+      └─controllers/
+        └─router.py
 
 You will need to place a symlink somewhere inside your `$HOME` that points at the intended
 location for your webapp. We don't want to clutter `$HOME`, so we place the symlink in the
@@ -217,7 +218,7 @@ and use the following castle directory structure
           └─var-www/
             └─tools ➞ ../../../../tools
 
-If you want the `links/` folder to be under version control, you should place it adjacent to a castle's `home/` folder like as follows
+If you want the `links/` folder to be under version control, you should place it adjacent to a castles `home/` folder like this
 
     webapp/
     ├─tools/
@@ -232,4 +233,4 @@ If you want the `links/` folder to be under version control, you should place it
     └─links/
       └─var-www/ ➞ /var/www
 
-However, there is some merit in the fact that when you don't version control `links/`; you could make deployment specific links (like `/srv` instead of `/var/www` on some installations).
+This scenario is of course only useful if the destination of your webapp is the same on all the machines homeshick is deployed to. Deployment specific links (like `/srv` instead of `/var/www` on some installations) are only possible if you keep the symlinks outside of version control.
