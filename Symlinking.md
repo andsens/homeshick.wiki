@@ -217,7 +217,7 @@ and use the following castle directory structure
             var-www/
               tools -> ../../../../tools
 
-If you want the `links/` folder to be under version control, you should place it adjacent to a castle's `home` folder like as follows
+If you want the `links/` folder to be under version control, you should place it adjacent to a castle's `home/` folder like as follows
 
     webapp/
       tools/
