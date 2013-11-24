@@ -12,7 +12,7 @@ If the castle does not contain a home folder it will simply be ignored.
 To further understand how the linking process works you can consult the
 [[linking table|Symlinking#linking-table]].
 
-Examples: `homeshick link` or `homeshick link dotfiles`.
+Examples: `homeshick link` or `homeshick link dotfiles anothercastle`.
 
 ### clone ###
 The `clone` command clones a new git repository to `.homesick/repos`.
