@@ -128,20 +128,20 @@ Therefore, all we need to do is to convert the directory in question into a syml
 As an example, consider this directory structure:
 
     dotfiles/
-      home/
-        .emacs/
-          snippets/
-          themes/
+    └─home/
+      └─.emacs/
+        ├─snippets/
+        └─themes/
 
 If we move `.emacs` outside the `home/` directory, we can still keep it in the repository
 and create a symlink in its place like so:
 
     dotfiles/
-      emacs/
-        snippets/
-        themes/
-      home/
-        .emacs -> ../emacs
+    ├─emacs/
+    │ └─snippets/
+    │ └─themes/
+    └─home/
+      └─.emacs ➞ ../emacs
 
 When running `homeshick link dotfiles`, homeshick will now not traverse into the `.emacs` folder
 in your castle. Instead it will create a symlink named `.emacs` in your `$HOME`,
@@ -158,40 +158,40 @@ Consider a scenario where you might have a webapp you want to add to `/var/www/t
 This is the structure of that app:
 
     public/
-      assets/
-        js/
-          jquery.js
-        css/
-          bootstrap.css
-      index.htm
+    ├─assets/
+    │ ├─js/
+    │ │ └─jquery.js
+    │ └─css/
+    │   └─bootstrap.css
+    └─index.htm
     app/
-      controllers/
-        router.py
+    └─controllers/
+      └─router.py
 
 You will need to place a symlink somewhere inside your `$HOME` that points at the intended
 location for your webapp. We don't want to clutter `$HOME`, so we place the symlink in the
 `.homesick` directory.
 
     $HOME/
-      .homesick/
-        repos/
-          ...
-        links/
-          tools -> /var/www/tools
+    └─.homesick/
+      ├─repos/
+      │ └─...
+      └─links/
+        └─tools ➞ /var/www/tools
 
 The structure of the castle now needs to mimick the location of that symlink:
 
     webapp/
-      home/
-        .homesick/
-          links/
-            tools/
-              public/
-                assets/
-                  ...
-                index.htm
-              app/
-                ...
+    └─home/
+      └─.homesick/
+        └─links/
+          └─tools/
+            ├─public/
+            │ ├─assets/
+            │ │ └─...
+            │ └─index.htm
+            └─app/
+              └─...
 
 When running `homeshick link webapp`, homeshick will now traverse
 into the directory structure of your castle, discover that the *resource* `.homesick/links/tools`
@@ -204,32 +204,32 @@ In such a case it would be better to point the symlink in the `.homesick/links` 
 and use the following castle directory structure
 
     webapp/
-      tools/
-        public/
-          assets/
-            ...
-          index.htm
-        app/
-          ...
-      home/
-        .homesick/
-          links/
-            var-www/
-              tools -> ../../../../tools
+    ├─tools/
+    │ ├─public/
+    │ │ ├─assets/
+    │ │ │ └─...
+    │ │ └─index.htm
+    │ └─app/
+    │   └─...
+    └─home/
+      └─.homesick/
+        └─links/
+          └─var-www/
+            └─tools ➞ ../../../../tools
 
 If you want the `links/` folder to be under version control, you should place it adjacent to a castle's `home/` folder like as follows
 
     webapp/
-      tools/
-        ...
-      home/
-        .homesick/
-          repos/
-            webapp/
-              links/
-                var-www/
-                  tools -> ../../../../../../tools
-      links/
-        var-www/ ->  /var/www
+    ├─tools/
+    │ └─...
+    ├─home/
+    │ └─.homesick/
+    │   └─repos/
+    │     └─webapp/
+    │       └─links/
+    │         └─var-www/
+    │           └─tools ➞ ../../../../../../tools
+    └─links/
+      └─var-www/ ➞ /var/www
 
 However, there is some merit in the fact that when you don't version control `links/`; you could make deployment specific links (like `/srv` instead of `/var/www` on some installations).
