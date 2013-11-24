@@ -216,3 +216,20 @@ and use the following castle directory structure
           links/
             var-www/
               tools -> ../../../../tools
+
+If you want the `links/` folder to be under version control, you should place it adjacent to a castle's `home` folder like as follows
+
+    webapp/
+      tools/
+        ...
+      home/
+        .homesick/
+          repos/
+            webapp/
+              links/
+                var-www/
+                  tools -> ../../../../../../tools
+      links/
+        var-www/ ->  /var/www
+
+However, there is some merit in the fact that when you don't version control `links/`; you could make deployment specific links (like `/srv` instead of `/var/www` on some installations).
