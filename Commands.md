@@ -12,14 +12,18 @@ If the castle does not contain a home folder it will simply be ignored.
 To further understand how the linking process works you can consult the
 [[linking table|Symlinking#linking-table]].
 
+Examples: `homeshick link` or `homeshick link dotfiles`.
+
 ### clone ###
 The `clone` command clones a new git repository to `.homesick/repos`.
 The clone command accepts a github shorthand url, so if you want to clone
-oh-my-zsh you can type `homeshick clone robbyrussell/oh-my-zsh`
+oh-my-zsh you can type `homeshick clone robbyrussell/oh-my-zsh`.
 
 ### pull ###
 The `pull` command runs a `git pull` on your castle and any of its submodules.
 If there are any new dotfiles to be linked, homeshick will prompt you whether you want to link them.
+
+Examples: `homeshick pull` or `homeshick pull dotfiles`.
 
 ### check ###
 `check` determines the state of a castle.
@@ -27,8 +31,12 @@ If there are any new dotfiles to be linked, homeshick will prompt you whether yo
 * Your castle can also contain unpushed commits, meaning it is *ahead*.
 * When everything is in sync, `check` will report that your castle is *up to date*.
 
+Examples: `homeshick check` or `homeshick check dotfiles`.
+
 ### list ###
 You can see your installed castles by running the `list` command.
+
+Example: `homeshick list`.
 
 ### track ###
 If you have a new dotfile that you want to put in one of your castles, you can ask
@@ -41,9 +49,13 @@ the files are automatically added to the git index.
 `generate` creates a new castle.
 All you need to do now is call `[[track|Commands#track]]` to fill it with your dotfiles.
 
+Example: `homeshick generate dotfiles`.
+
 ### refresh ###
 Run this command to check if any of your repositories have not been updated the last week.
 This goes very well with your rc scripts (check out the [[tutorial|Tutorials#refreshing]] for more about this).
+
+Example: `homeshick refresh`.
 
 ### cd ###
 After you have used the `[[track|Commands#track]]` command, you will want to commit the changes and push them.
