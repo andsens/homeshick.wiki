@@ -154,6 +154,10 @@ you can get homeshick to venture outside those borders.
 Since homeshick follows directory symlinks in `$HOME`, you can create one
 that points to a different location on your machine.
 
+*Please note that managing files outside `$HOME` is beyond homeshicks intended scope.
+It is possible, but more often than not it is not the right tool for the job.
+The strategy outlined below is more of a "hack" than a real pattern.*
+
 Consider a scenario where you might have a webapp you want to add to `/var/www/tools`.
 This is the structure of that app:
 
