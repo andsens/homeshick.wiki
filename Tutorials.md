@@ -18,7 +18,7 @@ add your github remote and push to it.
 ```sh
 homeshick cd dotfiles
 git commit -m "Initial commit, add .bashrc"
-git remote add origin git@github.com/username/dotfiles
+git remote add origin git@github.com:username/dotfiles.git
 git push -u origin master
 cd -
 ```
