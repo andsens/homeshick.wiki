@@ -9,7 +9,7 @@
 
 In the [[installation section|Installation]], you added a `homeshick` alias to your `.bashrc` file (substitute `.cshrc` for `.bashrc` if you are a csh or tcsh user).
 
-Let's create your first castle to hold this file. You use the `[[generate|Commands#generate]]` command to do that:
+Let's create your first castle to hold this file. You use the [[`generate`|Commands#generate]]` command to do that:
 `homeshick generate dotfiles`. This creates an empty castle, which you can now populate.
 Put the `.bashrc` file into your `dotfiles` castle with `homeshick track dotfiles .bashrc`.
 
@@ -27,14 +27,14 @@ cd -
 
 ## Adding other machines ##
 To get your custom `.bashrc` file onto other machines you [[install homeshick|Installation]] and
-`[[clone|Commands#clone]]` your castle with: `$HOME/.homesick/repos/homeshick/bin/homeshick clone username/dotfiles`
+[[`clone`|Commands#clone]] your castle with: `$HOME/.homesick/repos/homeshick/bin/homeshick clone username/dotfiles`
 homeshick will ask you immediately whether you want to symlink the newly cloned castle.
 If you agree to that and also agree to it overwriting the existing `.bashrc` you can run
 `source $HOME/.bashrc` to get your `homeshick` alias running.
 
 ## Refreshing ##
-You can run `[[check|Commands#check]]` to see whether your castles are up to date or need pushing/pulling.
-This is a task that is easy to forget, which is why homeshick has the `[[refresh|Commands#refresh]]` subcommand.
+You can run [[`check`|Commands#check]] to see whether your castles are up to date or need pushing/pulling.
+This is a task that is easy to forget, which is why homeshick has the [[`refresh`|Commands#refresh]] subcommand.
 It examines your castles to see when they were pulled the last time and prompts you to pull
 any castles that have not been pulled over the last week.
 You can put this into your `.bashrc` file to run the check everytime you start up the shell:
