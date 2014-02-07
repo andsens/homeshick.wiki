@@ -1,10 +1,10 @@
 ## Contents ##
 
-* [[Linking table|Symlinking#linking-table]]
-* [[Combining directories|Symlinking#combining-directories]]
-* [[Repos with no home directory|Symlinking#repos-with-no-home-directory]]
-* [[Shallow symlinking|Symlinking#shallow-symlinking]]
-* [[Files outside your home directory|Symlinking#files-outside-your-home-directory]]
+* [Linking table](Symlinking#linking-table)
+* [Combining directories](Symlinking#combining-directories)
+* [Repos with no home directory](Symlinking#repos-with-no-home-directory)
+* [Shallow symlinking](Symlinking#shallow-symlinking)
+* [Files outside your home directory](Symlinking#files-outside-your-home-directory)
 
 ## Linking table ##
 
@@ -52,7 +52,7 @@ The actions that can be taken always refer to the `$HOME` directory. A `&&` mean
 
 ## Combining directories ##
 
-As you can see in the [[linking table|Symlinking#linking-table]],
+As you can see in the [linking table](Symlinking#linking-table),
 every folder that is encountered in the castle is replicated in `$HOME`.
 This allows you to combine multiple castles into one directory structure.
 
@@ -69,7 +69,7 @@ What do you do if you encounter a really cool repository that goes well with
 your existing setup, but it has no `home/` folder and needs to be linked to a
 very specific place in your `$HOME` folder?
 
-Let's say you want to add [[vundle|https://github.com/gmarik/vundle]] to your Vim configuration.
+Let's say you want to add [vundle](https://github.com/gmarik/vundle) to your Vim configuration.
 The documentation says it needs to be installed to `~/.vim/bundle/vundle`, but you are not
 very interested in forking the repository solely for the purpose of changing the directory layout
 so that all files are placed four directories deeper in `home/.vim/bundle/vundle/`.
@@ -90,20 +90,20 @@ homeshick can solve this problem in two ways:
         homeshick link dotfiles
 
 We use a relative path for the symlink in case we log in with different username on other machines.  
-When running the `[[link|Commands#link]]` command, homeshick will create a symlink at `~/.vim/bundle/vundle`
+When running the [`link`](Commands#link) command, homeshick will create a symlink at `~/.vim/bundle/vundle`
 pointing at the symlink we just created. This means there will be a symlinked directory at
 `~/.vim/bundle/vundle`, which contains the files of the cloned vundle repository  
 *Note: You can see how homeshick decides what to do when encountering different symlink situations
-by looking at the [[linking table|Symlinking#linking-table]].*
+by looking at the [linking table](Symlinking#linking-table).*
 
 The advantage of the second option is that you have more finegrained control over your repositories
 and can manage each of them individually
-(e.g. you want to `[[refresh|Commands#refresh]]` your own dotfiles every week,
+(e.g. you want to [`refresh`](Commands#refresh) your own dotfiles every week,
 but you don't want to wait for all the submodules in your repository to refresh as well).
 
 The downside of not using submodules is that you will need to add the additional repositories
 with `homeshick clone` on every machine.
-However, you can use the [[automatic deployment|Automatic-deployment]] script to avoid having
+However, you can use the [automatic deployment](Automatic-deployment) script to avoid having
 to do this manually.
 
 
@@ -111,7 +111,7 @@ to do this manually.
 
 Since homeshick traverses into the directories of your `home/` folder,
 it may encounter quite a lot of files that need symlinking.
-In many scenarios this is desirable (e.g. when [[combining directories|Symlinking#combining-directories]]).
+In many scenarios this is desirable (e.g. when [combining directories](Symlinking#combining-directories)).
 Some directories however may have a huge configuration setup with a lot of files.
 Traversing and symlinking these files can take a little while and you may have no interest in
 having fine-grained control over these directories.
@@ -119,7 +119,7 @@ having fine-grained control over these directories.
 You can use homeshicks linking strategy to your advantage in such cases and have homeshick create
 a simple directory symlink in your `$HOME` folder.
 
-The **not directory** column in the [[linking table|Symlinking#linking-table]]
+The **not directory** column in the [linking table](Symlinking#linking-table)
 also covers directory symlinks. When encountering a directory symlink,
 homeshick will create a symlink in `$HOME`, which points to the symlink in your Castle.
 Therefore, all we need to do is to convert the directory in question into a symlink.
@@ -200,11 +200,11 @@ The structure of the castle now needs to mimick the location of that symlink:
 
 When running `homeshick link webapp`, homeshick will now traverse
 into the directory structure of your castle, discover that the *resource* `.homesick/links/tools`
-already exists, choose the `identical` action (see the [[linking table|Symlinking#linking-table]]),
+already exists, choose the `identical` action (see the [linking table](Symlinking#linking-table)),
 follow the symlink you created, and go on with creating the `public/` and `app/` folders
 in `/var/www/tools`.
 
-This method can of course be combined with the [[shallow symlinking|Symlinking#shallow-symlinking]] method.
+This method can of course be combined with the [shallow symlinking](Symlinking#shallow-symlinking) method.
 In such a case it would be better to point the symlink in the `.homesick/links` directory at `/var/www` (to avoid having to create symlinks for both `public/` and `app/`)
 and use the following castle directory structure
 

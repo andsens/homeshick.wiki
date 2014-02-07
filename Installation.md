@@ -24,15 +24,15 @@ printf '\nalias homeshick source "$HOME/.homesick/repos/homeshick/bin/homeshick.
 To get the function/alias working right away, you will have to rerun your `.bashrc` with `source $HOME/.bashrc`, `config.fish` with `source $HOME/.config/fish/config.fish` or your `.cshrc` with `source $HOME/.cshrc`.
 
 *Note: The reason we want to define a function/use `source` instead of aliasing
-`bin/homeshick` to `homeshick` is because of the [[cd command|Commands#cd]].
+`bin/homeshick` to `homeshick` is because of the [`cd`](Commands#cd) command.
 homeshick cannot change the working directory of your current shell if it is invoked as a subprocess.*
 
-You may also want to set up [[automatic refreshing|Tutorials#refreshing]] of your repositories,
+You may also want to set up [automatic refreshing](Tutorials#refreshing) of your repositories,
 to always stay up to date with any changes. To speed up the setup process on new machines,
-have a look at the [[automatic deployment|Automatic-deployment]] script.
+have a look at the [automatic deployment](Automatic-deployment) script.
 
-To find out how homeshick works in detail you can examine how the [[commands|Commands]] work
-or go to the [[tutorials|Tutorials]] if you prefer getting to know homeshick by using it.
+To find out how homeshick works in detail you can examine how the [commands](Commands) work
+or go to the [tutorials](Tutorials) if you prefer getting to know homeshick by using it.
 
 ## Completion ##
 

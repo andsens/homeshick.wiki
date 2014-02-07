@@ -1,13 +1,13 @@
 ## Contents ##
 
-* [[Bootstrapping|Tutorials#bootstrapping]]
-* [[Adding other machines|Tutorials#adding-other-machines]]
-* [[Refreshing|Tutorials#refreshing]]
-* [[Updating your castle|Tutorials#updating-your-castle]]
+* [Bootstrapping](Tutorials#bootstrapping)
+* [Adding other machines](Tutorials#adding-other-machines)
+* [Refreshing](Tutorials#refreshing)
+* [Updating your castle](Tutorials#updating-your-castle)
 
 ## Bootstrapping ##
 
-In the [[installation section|Installation]], you added a `homeshick` alias to your `.bashrc` file (substitute `.cshrc` for `.bashrc` if you are a csh or tcsh user).
+In the [installation section](Installation), you added a `homeshick` alias to your `.bashrc` file (substitute `.cshrc` for `.bashrc` if you are a csh or tcsh user).
 
 Let's create your first castle to hold this file. You use the [`generate`](Commands#generate) command to do that:
 `homeshick generate dotfiles`. This creates an empty castle, which you can now populate.
@@ -23,10 +23,10 @@ git push -u origin master
 cd -
 ```
 *Note: The `.homesick/` folder is not a typo, it is named as such because of compatibility with
-[[homesick|homeshick-and-homesick]], the ruby tool that inspired homeshick*
+[homesick](homeshick-and-homesick), the ruby tool that inspired homeshick*
 
 ## Adding other machines ##
-To get your custom `.bashrc` file onto other machines you [[install homeshick|Installation]] and
+To get your custom `.bashrc` file onto other machines you [install homeshick](Installation) and
 [`clone`](Commands#clone) your castle with: `$HOME/.homesick/repos/homeshick/bin/homeshick clone username/dotfiles`
 homeshick will ask you immediately whether you want to symlink the newly cloned castle.
 If you agree to that and also agree to it overwriting the existing `.bashrc` you can run
