@@ -80,3 +80,24 @@ From there you can run whatever git commands you like on your castle.
 
 *Tip: `cd -` places you in your previous directory, so if you did not change directories
 after running `homeshick cd dotfiles` you can simply type `cd -` to get back to where you left off.*
+
+
+## Commandline switches ##
+homeshick has commandline switches that can automate some of its actions or modify its output.
+Their applicability is not enforced despite the fact that some only work on specific commands.
+
+### quiet ###
+The `--quiet` flag (shorthand: `-q`) suppresses all status output except when input is required.
+
+### skip ###
+When running `homeshick link`, the `--skip` flag (shorthand: `-s`) causes the command
+to automatically not overwrite files in your `$HOME` that conflict with files in your castles.
+
+### force ###
+`--force` (shorthand: `-f`) will cause homeshick to overwrite any conflicting files in your `$HOME` when
+symlinking with `homeshick link` and any conflicting files in your castle when running `homeshick track`.
+
+### batch ###
+When integrating homeshick with other scripts you can use `--batch` (shorthand: `-b`)
+to avoid any interactive prompts. homeshick will instead pick the defaults.
+You can combine this switch with the other switches to e.g. overwrite all conflicting files in `$HOME`.
