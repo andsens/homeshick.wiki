@@ -17,6 +17,11 @@
 	* [Repos with no home directory](Symlinking#repos-with-no-home-directory)
 	* [Shallow symlinking](Symlinking#shallow-symlinking)
 	* [Files outside your home directory](Symlinking#files-outside-your-home-directory)
+* [Testing](Testing)
+	* [Fixtures](Testing#fixtures)
+	* [Interactive testing](Testing#interactive-testing)
+	* [GNU coreutils on OSX](Testing#gnu-coreutils-on-osx)
+	* [Dependencies](Testing#dependencies)
 * [homeshick and homesick](homeshick-and-homesick)
 
 ## How does it work? ##
