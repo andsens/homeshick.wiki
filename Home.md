@@ -4,7 +4,7 @@
 * [Installation](Installation)
 	* [Completion](Installation#completion) ([bash](Installation#bash-completion) [zsh](Installation#zsh-completion))
 * [Commands](Commands) ([link](Commands#link) [clone](Commands#clone) [pull](Commands#pull) [check](Commands#check) [list](Commands#list) [track](Commands#track) [generate](Commands#generate) [refresh](Commands#refresh) [cd](Commands#cd))
-	* [Switches](Command#switches) ([quiet](Commands#quiet) [skip](Commands#skip) [force](Commands#force) [batch](Commands#batch))
+	* [Switches](Commands#switches) ([quiet](Commands#quiet) [skip](Commands#skip) [force](Commands#force) [batch](Commands#batch))
 * [Tutorials](Tutorials)
 	* [Bootstrapping](Tutorials#bootstrapping)
 	* [Adding other machines](Tutorials#adding-other-machines)

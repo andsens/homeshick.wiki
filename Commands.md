@@ -82,7 +82,7 @@ From there you can run whatever git commands you like on your castle.
 after running `homeshick cd dotfiles` you can simply type `cd -` to get back to where you left off.*
 
 
-## Commandline switches ##
+## Switches ##
 homeshick has commandline switches that can automate some of its actions or modify its output.
 Their applicability is not enforced despite the fact that some only work on specific commands.
 
