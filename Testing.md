@@ -8,6 +8,8 @@ You may also pass the names of the specific testsuites you want to run (for spec
 
 All testsuites can be found in the `test/suites/` folder.
 
+*Note: You can run the testsuite with no setup at all - shUnit2 can be downloaded automatically by the script.*
+
 ## Fixtures ##
 To run the tests in a stable manner, [fixtures](http://en.wikipedia.org/wiki/Test_fixture#Software)
 are needed. The script to create those is located in the `/test/repo_fixtures.sh` script.
