@@ -101,3 +101,5 @@ symlinking with `homeshick link` and any conflicting files in your castle when r
 When integrating homeshick with other scripts you can use `--batch` (shorthand: `-b`)
 to avoid any interactive prompts. homeshick will instead pick the defaults.
 You can combine this switch with the other switches to e.g. overwrite all conflicting files in `$HOME`.
+
+i can edit it ????
