@@ -83,7 +83,7 @@ homeshick can solve this problem in two ways:
 2. Clone vundle with homeshick and symlink to the repo from the appropriate folder in your dotfiles:
 
         homeshick clone gmarik/vundle
-        cd ~/.homeshick/repos/dotfiles/home
+        cd ~/.homesick/repos/dotfiles/home
         mkdir .vim/bundle
         cd .vim/bundle
         ln -s ../../../../vundle vundle # symlink to the location of the cloned vundle repository
