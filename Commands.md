@@ -47,13 +47,18 @@ You can see your installed castles by running the `list` command.
 
 ### track ###
 
-`homeshick track castlename .file [.file2 ...]`
+`homeshick track castlename .file [.folder ...]`
 
-If you have a new dotfile that you want to put in one of your castles, you can ask
-homeshick to do the moving and symlinking for you.
+If you have a new dotfile or folder that you want to put in one of your castles, you can ask
+homeshick to do the moving, symlinking and git-adding for you.
 To track your `.bashrc` and `.zshrc` in your `dotfiles` castle
 run `homeshick track dotfiles .bashrc .zshrc`,
-the files are automatically added to the git index.
+the files are automatically added to the git index.  
+Alternatively you may want to track an entire folder like your vim configuration,
+when given a path to a folder homeshick will traverse the entire structure
+and track all the files contained within: 
+`homeshick track .vimrc .vim`  
+Any files that would be git-ignored by the castle will be left untouched.
 
 ### generate ###
 
