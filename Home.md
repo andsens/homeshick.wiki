@@ -18,10 +18,10 @@
 	* [Shallow symlinking](Symlinking#shallow-symlinking)
 	* [Files outside your home directory](Symlinking#files-outside-your-home-directory)
 * [Testing](Testing)
+	* [Dependencies](Testing#dependencies)
 	* [Fixtures](Testing#fixtures)
 	* [Interactive testing](Testing#interactive-testing)
 	* [GNU coreutils on OSX](Testing#gnu-coreutils-on-osx)
-	* [Dependencies](Testing#dependencies)
 * [Forks](Forks)
 * [homeshick and homesick](homeshick-and-homesick)
 
