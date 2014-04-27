@@ -22,6 +22,7 @@
 	* [Interactive testing](Testing#interactive-testing)
 	* [GNU coreutils on OSX](Testing#gnu-coreutils-on-osx)
 	* [Dependencies](Testing#dependencies)
+* [Forks](Forks)
 * [homeshick and homesick](homeshick-and-homesick)
 
 ## How does it work? ##
