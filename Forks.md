@@ -12,7 +12,7 @@ This is a list of notable forks with that kind of features.
 [bertfrees/homeshick](https://github.com/bertfrees/homeshick) | Follow symlinks in castles and extensible linking command
 [Billiam/homeshick](https://github.com/Billiam/homeshick) | Redact & unredact sensitive information in your castle
 [dredhorse/HomeSweetHome](https://github.com/dredhorse/HomeSweetHome) | Install & update script support (+ redact & unredact)
-[moonfall/homeshick](https://github.com/moonfall/homeshick) | `push` command and stats after `pull`
+[moonfall/homeshick](https://github.com/moonfall/homeshick) | `push` command, stats after `pull`, `check` shows if castle is dirty
 
 *Please note that this list is in no way an endorsement of those projects,
 they have not been tested by homeshick maintainers.*
