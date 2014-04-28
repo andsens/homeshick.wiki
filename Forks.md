@@ -9,7 +9,7 @@ This is a list of notable forks with that kind of features.
 
  Repo | Features
 ------|---------
-[bertfrees/homeshick](https://github.com/bertfrees/homeshick) | Follow symlinks in castles and extensible linking command
+[bertfrees/homeshick](https://github.com/bertfrees/homeshick) | Support symlinked castles and extensible linking command
 [Billiam/homeshick](https://github.com/Billiam/homeshick) | Redact & unredact sensitive information in your castle
 [dredhorse/HomeSweetHome](https://github.com/dredhorse/HomeSweetHome) | Install & update script support (+ redact & unredact)
 [moonfall/homeshick](https://github.com/moonfall/homeshick) | `push` command and stats after `pull`
