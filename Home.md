@@ -22,7 +22,7 @@
 	* [Fixtures](Testing#fixtures)
 	* [Interactive testing](Testing#interactive-testing)
 	* [GNU coreutils on OSX](Testing#gnu-coreutils-on-osx)
-* [Playing together with myrepos to work with a lot of castles at once](https://github.com/andsens/homeshick/wiki/Playing-together-with-myrepos-to-work-with-a-lot-of-castles-at-once)
+* [Using myrepos to manage multiple castles across machines](Myrepos)
 * [Forks](Forks)
 * [homeshick and homesick](homeshick-and-homesick)
 
