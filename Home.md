@@ -22,6 +22,7 @@
 	* [Fixtures](Testing#fixtures)
 	* [Interactive testing](Testing#interactive-testing)
 	* [GNU coreutils on OSX](Testing#gnu-coreutils-on-osx)
+* [FAQ](FAQ)
 * [Using myrepos to manage multiple castles across machines](Myrepos)
 * [Forks](Forks)
 * [homeshick and homesick](homeshick-and-homesick)
