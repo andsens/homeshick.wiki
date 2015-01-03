@@ -8,7 +8,9 @@ You can also run a subcommand on all castles by not specifying any arguments.
 
 `homeshick link [castlename ...]`
 
-This command symlinks all files that reside in the `home` folders of your castles into your home folder.
+This command symlinks all files that reside in the `home` folders of your
+castles into your home folder. Note that only files tracked by git will be
+linked, untracked files are ignored.
 You will be prompted if there are any files or folders that would be overwritten.
 
 If the castle does not contain a home folder it will simply be ignored.

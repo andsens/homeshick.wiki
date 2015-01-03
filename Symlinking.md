@@ -23,11 +23,13 @@ The table below shows how homeshick decides what to do in different situations.
 **directory (symlink)**   | `identical`    | `rm? && link`
 
 ### Explanation ###
-homeshick traverses through all *resources* (files, folders and symlinks)
-of the `home/` folder of a castle in a depth-first manner.
-Symlinks in the castle are not followed (if `$HOME` contains a directory symlink it will be followed).  
+homeshick traverses through all *resources* (files, folders and symlinks),
+that reside under the `home/` folder of a castle in a depth-first manner.
+Symlinks in the castle are not followed.
+Conversely: if `$HOME` contains a directory symlink that matches a normal
+directory in the castle it will be followed.  
 The table is consulted for each *resource* that is encountered.
-`.git` files and directories are ignored and not traversed.
+Files or directories that are not tracked by git are ignored and not traversed.
 
 The columns **directory** and **not directory** represent the resource in the castle.
 The rows represent what resource is found at the corresponding location in the actual `$HOME` directory.
