@@ -12,7 +12,7 @@ This adds a line to your `.bashrc` which includes a script that defines the `hom
 
 [fish shell](http://fishshell.com/) users must use the `homeshick.fish` file instead:
 ```sh
-echo -en '\nsource "$HOME/.homesick/repos/homeshick/homeshick.fish"' >> "$HOME/.config/fish/config.fish"
+echo -en '\n. "$HOME/.homesick/repos/homeshick/homeshick.fish"' >> "$HOME/.config/fish/config.fish"
 ```
 
 If you use csh or tcsh, you must use a different approach (C shell does not support shell functions).
