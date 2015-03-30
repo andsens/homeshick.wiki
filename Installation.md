@@ -55,3 +55,14 @@ lookup path.
 ```sh
 printf '\nfpath=($HOME/.homesick/repos/homeshick/completions $fpath)' >> $HOME/.zshrc
 ```
+
+***NOTE***: you may need to ensure that this line comes *before* the `compinit` line. If you are using `oh-my-zsh`, the homeshick `fpath` modification may need to come *before* sourcing `oh-my-zsh`. For example:
+
+```zsh
+source "$HOME/.homesick/repos/homeshick/homeshick.sh"
+fpath=($HOME/.homesick/repos/homeshick/completions $fpath)
+
+source $ZSH/oh-my-zsh.sh
+```
+
+See [Issue #89](https://github.com/andsens/homeshick/issues/89) for more details.
