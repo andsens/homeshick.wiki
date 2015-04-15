@@ -103,18 +103,20 @@ To fix this we have to use the [shallow symlink](Symlinking#shallow-symlinking) 
 
 ```console
 ~ $ homeshick cd myCastle
-~/.homesick/repos/myCastle $ git rm -r home/.tin  # Step 1
+~/.homesick/repos/myCastle $ git rm -r home/.tin             # Step 1
 ~/.homesick/repos/myCastle $ mkdir ditdirs
-~/.homesick/repos/myCastle $ mv ~/.tin dotdirs/   # Step 2
-~/.homesick/repos/myCastle $ nano dotdirs/.tin/.gitignore  # Step 3
-
+~/.homesick/repos/myCastle $ mv ~/.tin dotdirs/              # Step 2
+~/.homesick/repos/myCastle $ nano dotdirs/.tin/.gitignore    # Step 3
+```
+```gitignore
 # .gitignore contents:
 *            # Ignore everything...
 !.gitignore  # Except .gitignore
 !tinrc       # Except tinrc
-
-~/.homesick/repos/myCastle $ ln -s ../dotdirs/.tin home/.tin  # Step 4
+```
+```console
+~/.homesick/repos/myCastle $ ln -s ../dotdirs/.tin home/.tin # Step 4
 ~/.homesick/repos/myCastle $ git add dotdirs/.tin home/.tin
-~/.homesick/repos/myCastle $ git commit  # Step 5
-~/.homesick/repos/myCastle $ homeshick link  # Step 6
+~/.homesick/repos/myCastle $ git commit                      # Step 5
+~/.homesick/repos/myCastle $ homeshick link                  # Step 6
 ```
