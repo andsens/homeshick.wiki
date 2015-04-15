@@ -4,6 +4,7 @@
 * [Adding other machines](Tutorials#adding-other-machines)
 * [Refreshing](Tutorials#refreshing)
 * [Updating your castle](Tutorials#updating-your-castle)
+* [Dealing with automated config files](Tutorials#dealing-with-automated-config-files)
 
 ## Bootstrapping ##
 
@@ -54,4 +55,66 @@ homeshick cd dotfiles
 git commit -m "Added awesome tmux configuration"
 git push origin master
 cd -
+```
+
+## Dealing with automated config files ##
+There are times when some programs attempt to auto generate / save config files and in so doing will overwrite the symbolic link that homeshick creates. This means files that were tracked become untracked and attempts to re-link result in either overwriting your changes or staying untracked. The most common culprit are programs that offer an internal method for making and saving config changes.
+
+I'll show you how to diagnose such a situation and then how to fix it. For this tutorial I will use the [tin news reader](http://www.tin.org/) as the sample program. Tin uses the following directory structure for it's config:
+
+```
+~/.tin
+├── attributes
+├── filter
+├── news.example.com
+│   ├── newsgroups
+│   └── serverrc
+├── posted
+└── tinrc
+```
+
+The actual configuration variables are stored in `tinrc` and the rest are caches and other runtime files. So we need homeshick to track `~/.tin/tinrc`. If you run a `homeshick track myCastle ~/.tin/tinrc` then it will create the following:
+
+```
+~/.homesick/repos/myCastle/home
+└── .tin
+    └── tinrc
+
+~/.tin
+├── attributes
+├── filter
+├── news.example.com
+│   ├── newsgroups
+│   └── serverrc
+├── posted
+└── tinrc@ -> ../.homesick/repos/myCastle/home/.tin/tinrc
+```
+
+Normally this is what we want but the next time we quit tin it will delete `~/.tin/tinrc` and recreate it loosing the symlink. To verify this is the case do an `ls -la ~/.tin` and you'll see the symlink missing. You will also experience homeshick complaining next time you do a **link** command.
+
+To fix this we have to use the [shallow symlink](Symlinking#shallow-symlinking) trick. However we need to prevent homeshick from tracking all the caches and temp files.
+
+1. Remove the bad tracking file/directory.
+2. Move the original config directory (temp files and all) into a custom directory in the *myCastle* repo.
+3. Add a `.gitignore` file to ignore everything but the wanted files.
+4. Add a symlink from home to the custom directory in the same repo.
+5. Save to git.
+6. Run `homeshick link` to finish the setup.
+
+```console
+~ $ homeshick cd myCastle
+~/.homesick/repos/myCastle $ git rm -r home/.tin  # Step 1
+~/.homesick/repos/myCastle $ mkdir ditdirs
+~/.homesick/repos/myCastle $ mv ~/.tin dotdirs/   # Step 2
+~/.homesick/repos/myCastle $ nano dotdirs/.tin/.gitignore  # Step 3
+
+# .gitignore contents:
+*            # Ignore everything...
+!.gitignore  # Except .gitignore
+!tinrc       # Except tinrc
+
+~/.homesick/repos/myCastle $ ln -s ../dotdirs/.tin home/.tin  # Step 4
+~/.homesick/repos/myCastle $ git add dotdirs/.tin home/.tin
+~/.homesick/repos/myCastle $ git commit  # Step 5
+~/.homesick/repos/myCastle $ homeshick link  # Step 6
 ```
