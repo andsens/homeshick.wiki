@@ -104,7 +104,7 @@ To fix this we have to use the [shallow symlink](Symlinking#shallow-symlinking) 
 ```console
 ~ $ homeshick cd myCastle
 ~/.homesick/repos/myCastle $ git rm -r home/.tin             # Step 1
-~/.homesick/repos/myCastle $ mkdir ditdirs
+~/.homesick/repos/myCastle $ mkdir dotdirs
 ~/.homesick/repos/myCastle $ mv ~/.tin dotdirs/              # Step 2
 ~/.homesick/repos/myCastle $ nano dotdirs/.tin/.gitignore    # Step 3
 ```
