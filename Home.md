@@ -2,7 +2,7 @@
 
 * [How does it work?](Home#how-does-it-work)
 * [Installation](Installation)
-	* [Completion](Installation#completion) ([bash](Installation#bash-completion) [zsh](Installation#zsh-completion))
+	* [Completion](Installation#completion) ([bash](Installation#bash-completion) [zsh](Installation#zsh-completion) [fish](Installation#fish-completion))
 * [Commands](Commands) ([link](Commands#link) [clone](Commands#clone) [pull](Commands#pull) [check](Commands#check) [list](Commands#list) [track](Commands#track) [generate](Commands#generate) [refresh](Commands#refresh) [cd](Commands#cd))
 	* [Switches](Commands#switches) ([quiet](Commands#quiet) [skip](Commands#skip) [force](Commands#force) [batch](Commands#batch))
 * [Tutorials](Tutorials)
