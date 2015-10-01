@@ -66,3 +66,9 @@ source $ZSH/oh-my-zsh.sh
 ```
 
 See [Issue #89](https://github.com/andsens/homeshick/issues/89) for more details.
+
+### Fish completion ###
+To get tab completion working in fish shell, simply source `$HOME/.homesick/repos/homeshick/completions/homeshick.fish` somewhere in your fish configuration (i.e. `$HOME/.config/fish/config.fish`, for instance like:
+```fish
+source "$HOME/.homesick/repos/homeshick/completions/homeshick.fish"
+```
