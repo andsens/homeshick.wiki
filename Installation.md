@@ -18,7 +18,7 @@ echo -en '\n. "$HOME/.homesick/repos/homeshick/homeshick.fish"' >> "$HOME/.confi
 If you use csh or tcsh, you must use a different approach (C shell does not support shell functions).
 Update your `.cshrc` like this:
 ```sh
-printf '\nalias homeshick source "$HOME/.homesick/repos/homeshick/bin/homeshick.csh"' >> $HOME/.cshrc
+printf '\nalias homeshick source "$HOME/.homesick/repos/homeshick/bin/homeshick.csh"\n' >> $HOME/.cshrc
 ```
 
 To get the function/alias working right away, you will have to rerun your `.bashrc` with `source $HOME/.bashrc`, `config.fish` with `source $HOME/.config/fish/config.fish` or your `.cshrc` with `source $HOME/.cshrc`.
