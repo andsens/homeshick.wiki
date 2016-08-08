@@ -34,6 +34,15 @@ have a look at the [automatic deployment](Automatic-deployment) script.
 To find out how homeshick works in detail you can examine how the [commands](Commands) work
 or go to the [tutorials](Tutorials) if you prefer getting to know homeshick by using it.
 
+## Homebrew ##
+
+On OS X you can also install homeshick via [Homebrew](https://github.com/Homebrew/homebrew-core):
+```
+brew install homeshick
+```
+
+Further integration instructions are provided via the formula after installation.
+
 ## Completion ##
 
 homeshick comes with its own tab completion scripts. There are scripts for bash and zsh.
