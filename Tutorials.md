@@ -60,7 +60,7 @@ cd -
 ## Dealing with automated config files ##
 There are times when some programs attempt to auto generate / save config files and in so doing will overwrite the symbolic link that homeshick creates. This means files that were tracked become untracked and attempts to re-link result in either overwriting your changes or staying untracked. The most common culprit are programs that offer an internal method for making and saving config changes.
 
-I'll show you how to diagnose such a situation and then how to fix it. For this tutorial I will use the [tin news reader](http://www.tin.org/) as the sample program. Tin uses the following directory structure for it's config:
+I'll show you how to diagnose such a situation and then how to fix it. For this tutorial I will use the [tin news reader](http://www.tin.org/) as the sample program. Tin uses the following directory structure for its config:
 
 ```
 ~/.tin
