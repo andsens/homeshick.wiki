@@ -28,7 +28,7 @@
 	* [GNU coreutils on OSX](Testing#gnu-coreutils-on-osx)
 * [FAQ](FAQ)
 * [Using myrepos to manage multiple castles across machines](Myrepos)
-* [Simplistic bootstrapping script alternative](../Simplistic-bootstraping-script)
+* [Simplistic bootstrapping script alternative](Simplistic-bootstraping-script)
 * [Forks](Forks)
 * [homeshick and homesick](homeshick-and-homesick)
 
