@@ -14,7 +14,7 @@ of flexibility without resorting to configuration files.
 
 The table below shows how homeshick decides what to do in different situations.
 
-      `$HOME`/castle      |    directory   | not directory
+`$HOME`/castle      |    directory   | not directory
 --------------------------|----------------|--------------
 **nonexistent**           | `mkdir`        | `link`
 **symlink to castle**     | `rm! && mkdir` | `identical`
