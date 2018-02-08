@@ -118,7 +118,7 @@ Some directories however may have a huge configuration setup with a lot of files
 Traversing and symlinking these files can take a little while and you may have no interest in
 having fine-grained control over these directories.
 
-You can use homeshicks linking strategy to your advantage in such cases and have homeshick create
+You can use homeshick's linking strategy to your advantage in such cases and have homeshick create
 a simple directory symlink in your `$HOME` folder.
 
 The **not directory** column in the [linking table](Symlinking#linking-table)
@@ -156,7 +156,7 @@ you can get homeshick to venture outside those borders.
 Since homeshick follows directory symlinks in `$HOME`, you can create one
 that points to a different location on your machine.
 
-*Please note that managing files outside `$HOME` is beyond homeshicks intended scope.
+*Please note that managing files outside `$HOME` is beyond homeshick's intended scope.
 It is possible, but more often than not it is not the right tool for the job.
 The strategy outlined below is more of a "hack" than a real pattern.*
 
