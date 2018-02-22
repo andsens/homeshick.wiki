@@ -90,7 +90,7 @@ The actual configuration variables are stored in `tinrc` and the rest are caches
 └── tinrc@ -> ../.homesick/repos/myCastle/home/.tin/tinrc
 ```
 
-Normally this is what we want but the next time we quit tin it will delete `~/.tin/tinrc` and recreate it loosing the symlink. To verify this is the case do an `ls -la ~/.tin` and you'll see the symlink missing. You will also experience homeshick complaining next time you do a **link** command.
+Normally this is what we want but the next time we quit tin it will delete `~/.tin/tinrc` and recreate it losing the symlink. To verify this is the case do an `ls -la ~/.tin` and you'll see the symlink missing. You will also experience homeshick complaining next time you do a **link** command.
 
 To fix this we have to use the [shallow symlink](Symlinking#shallow-symlinking) trick. However we need to prevent homeshick from tracking all the caches and temp files.
 
