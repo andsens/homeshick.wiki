@@ -19,7 +19,7 @@ To further understand how the linking process works you can consult the
 
 ### clone ###
 
-`homeshick clone username/repo`
+`homeshick clone URI..`
 
 The `clone` command clones a new git repository to `.homesick/repos`.
 The clone command accepts a github shorthand url, so if you want to clone
