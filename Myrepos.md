@@ -10,7 +10,7 @@ So far so good. But we use vim, tmux, tmuxinator, zsh, newsbeuter, mutt... a lot
 
 * You can pick which castles you would like to recover. Maybe you don't want newsbeuter at work.
 
-Here it is when the other star comes in. It is [myrepos](https://github.com/joeyh/myrepos), a tool that allows you to work with a lot of repositories at once. With it, you can push, pull, commit and other operations at the same time in a set of registered repositories.
+Here it is when the other star comes in. It is [myrepos](https://myrepos.branchable.com/), a tool that allows you to work with a lot of repositories at once. With it, you can push, pull, commit and other operations at the same time in a set of registered repositories.
 
 Installing it is again very easy. It has a self-contained `mr` executable which only dependency is perl. You can have more details in its homepage. Once done, you can run `mr help` to know about the bunch of magic you can do with it.
 
