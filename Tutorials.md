@@ -23,9 +23,9 @@ Put the `.bashrc` file into your `dotfiles` castle with:
 ```
 homeshick track dotfiles .bashrc
 ```
+*Be aware that your file has now been moved into the castle and a symlink to it has been created in its stead. So any modifications to your `dotfiles` repo will directly affect your dotfiles.*
 
-Assuming you have a repository at the other end, let's now enter the castle, commit the changes,
-add your github remote and push to it.
+Let's now enter the castle, commit the changes, add your github remote and push to it.
 ```sh
 homeshick cd dotfiles
 git commit -m "Initial commit, add .bashrc"
