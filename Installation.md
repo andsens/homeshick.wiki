@@ -10,7 +10,7 @@ printf '\nsource "$HOME/.homesick/repos/homeshick/homeshick.sh"' >> $HOME/.bashr
 ```
 This adds a line to your `.bashrc` which includes a script that defines the `homeshick()` function.
 
-[fish shell](http://fishshell.com/) users must use the `homeshick.fish` file instead:
+[fish shell](http://fishshell.com/) users must use the `homeshick.fish` file instead (note different command if you installed on MacOS using `brew` below):
 ```sh
 echo -en '\n. "$HOME/.homesick/repos/homeshick/homeshick.fish"' >> "$HOME/.config/fish/config.fish"
 ```
@@ -39,6 +39,11 @@ or go to the [tutorials](Tutorials) if you prefer getting to know homeshick by u
 On OS X you can also install homeshick via [Homebrew](https://github.com/Homebrew/homebrew-core):
 ```
 brew install homeshick
+```
+
+For fish shell users, you need to run
+```sh
+echo -en '\n. " . "/usr/local/share/fish/vendor_functions.d/homeshick.fish"' >> "$HOME/.config/fish/config.fish"
 ```
 
 Further integration instructions are provided via the formula after installation.
