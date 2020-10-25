@@ -128,7 +128,7 @@ To fix this we have to use the [shallow symlink](Symlinking#shallow-symlinking) 
 !tinrc       # Except tinrc
 ```
 ```console
-~/.homesick/repos/myCastle $ ln -s ../dotdirs/.tin home/.tin # Step 4
+~/.homesick/repos/myCastle $ ln -s dotdirs/.tin home/.tin # Step 4
 ~/.homesick/repos/myCastle $ git add dotdirs/.tin home/.tin
 ~/.homesick/repos/myCastle $ git commit                      # Step 5
 ~/.homesick/repos/myCastle $ homeshick link                  # Step 6
