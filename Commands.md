@@ -59,7 +59,7 @@ the files are automatically added to the git index.
 Alternatively you may want to track an entire folder like your vim configuration,
 when given a path to a folder homeshick will traverse the entire structure
 and track all the files contained within: 
-`homeshick track .vimrc .vim`  
+`homeshick track dotfiles .vimrc .vim`  
 Any files that would be git-ignored by the castle will be left untouched.
 
 ### generate ###
