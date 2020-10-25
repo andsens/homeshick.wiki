@@ -11,6 +11,7 @@
 	* [Adding other machines](Tutorials#adding-other-machines)
 	* [Refreshing](Tutorials#refreshing)
 	* [Updating your castle](Tutorials#updating-your-castle)
+	* [Dealing with automated config files](Tutorials#dealing-with-automated-config-files)
 * [Automatic deployment](Automatic-deployment)
 * [Packages](Packages)
 	* [Available packages](Packages#available-packages)
