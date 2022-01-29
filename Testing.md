@@ -9,8 +9,15 @@ Individual test suites can be run by executing the files in the `test/suites/` f
 ## Dependencies ##
 
 To run tests, only [bats](https://github.com/bats-core/bats-core) is required.
-On OSX it can be install through homebrew, though the bats install script
-makes it fairly easy to install on all platforms.
+Beyond the core, the `support`, `assert`, and `file` libraries are needed as well.
+```
+git clone --depth 1 --branch v1.2.1 https://github.com/bats-core/bats-core.git /tmp/bats \
+&& /tmp/bats/install.sh /usr/local \
+&& rm -rf /tmp/bats \
+&& git clone --depth 1 --branch v0.3.0 https://github.com/bats-core/bats-support.git /usr/local/bats/support \
+&& git clone --depth 1 --branch v2.0.0 https://github.com/bats-core/bats-assert.git /usr/local/bats/assert \
+&& git clone --depth 1 --branch v0.3.0 https://github.com/bats-core/bats-file.git /usr/local/bats/file
+```
 
 Additionally [expect](http://expect.sourceforge.net/) can be installed to test the interactive
 prompts (these tests will be skipped if `expect` cannot be found).
