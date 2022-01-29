@@ -8,7 +8,7 @@ Individual test suites can be run by executing the files in the `test/suites/` f
 
 ## Dependencies ##
 
-To run tests, only [bats](https://github.com/sstephenson/bats) is required.
+To run tests, only [bats](https://github.com/bats-core/bats-core) is required.
 On OSX it can be install through homebrew, though the bats install script
 makes it fairly easy to install on all platforms.
 
