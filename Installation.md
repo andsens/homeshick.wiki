@@ -1,7 +1,7 @@
 homeshick is installed as a managed repository (AKA *castle*), this way it can keep itself updated.
 In order to create the castle, simply clone it to the appropriate location.
 ```sh
-git clone git://github.com/andsens/homeshick.git $HOME/.homesick/repos/homeshick
+git clone https://github.com/andsens/homeshick.git $HOME/.homesick/repos/homeshick
 ```
 
 Now lets make homeshick work when we type `homeshick`.
