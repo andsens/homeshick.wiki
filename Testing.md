@@ -1,26 +1,44 @@
 homeshick comes with testsuites which ensure that the tool runs to spec
 after a feature was added or a refactor performed.
-It uses [bats](https://github.com/sstephenson/bats) to run these suites
-and determine the outcome of the tests.
-
-To run all tests, simply invoke the `run` script in the `test/` folder.
-Individual test suites can be run by executing the files in the `test/suites/` folder.
 
 ## Dependencies ##
 
-To run tests, only [bats](https://github.com/bats-core/bats-core) is required.
-Beyond the core, the `support`, `assert`, and `file` libraries are needed as well.
+[bats](https://github.com/bats-core/bats-core) is required to run the tests.
+You can install it as a package (e.g. `bats` on Debian distros) or manually:
+
 ```
-git clone --depth 1 --branch v1.2.1 https://github.com/bats-core/bats-core.git /tmp/bats \
+git clone --depth 1 --branch v1.8.2 https://github.com/bats-core/bats-core.git /tmp/bats \
 && /tmp/bats/install.sh /usr/local \
-&& rm -rf /tmp/bats \
-&& git clone --depth 1 --branch v0.3.0 https://github.com/bats-core/bats-support.git /usr/local/bats/support \
-&& git clone --depth 1 --branch v2.0.0 https://github.com/bats-core/bats-assert.git /usr/local/bats/assert \
-&& git clone --depth 1 --branch v0.3.0 https://github.com/bats-core/bats-file.git /usr/local/bats/file
+&& rm -rf /tmp/bats
 ```
 
-Additionally [expect](http://expect.sourceforge.net/) can be installed to test the interactive
-prompts (these tests will be skipped if `expect` cannot be found).
+The `support`, `assert`, and `file` bats libraries are required. Run
+`test/get_bats_libs.sh` to download and install a copy of these under `test/bats`.
+
+Finally, [expect](http://expect.sourceforge.net/) can be installed to test the interactive
+prompts (these tests will be skipped if `expect` cannot be found). Similarly, tests related
+to [fish](https://fishshell.com/) and [dash](https://en.wikipedia.org/wiki/Almquist_shell#dash)
+are run if the respective shells are installed.
+
+## Running tests ##
+
+### Using the local `bash` shell ###
+
+To run all tests, run `bats test/suites`.
+
+Individual test suites can be run by executing the files in the `test/suites/` folder.
+
+### Testing against a set of `bash` versions ###
+
+First, download and install the set of bash versions you wish to test against. For example:
+
+```
+test/get_bash.sh 4.0 5.0 5.1
+```
+
+For each version of bash you specify, this will download the source code and build a `bash` binary. All versions built are stored under `test/bash-versions`. (Obviously, you need to have the required build tools and a compiler installed to make this work.)
+
+To run all tests against the installed `bash` versions, invoke the `test/run` script.
 
 ## Fixtures ##
 To run the tests in a stable manner, [fixtures](http://en.wikipedia.org/wiki/Test_fixture#Software)
